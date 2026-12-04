@@ -50,6 +50,36 @@
     background: var(--mantine-color-gray-0);
 }
 
+.paneContainer {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pane {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.paneActive,
+.paneInactive {
+    border: 2px solid var(--mantine-color-gray-3);
+    border-radius: 6px;
+}
+.paneActive {
+    border-color: var(--mantine-color-blue-5);
+}
+
+.paneDropTarget {
+    outline: 2px dashed var(--mantine-color-blue-6);
+    outline-offset: -2px;
+}
+
 .viewport {
     display: flex;
     flex: 1;

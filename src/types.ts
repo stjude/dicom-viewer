@@ -68,6 +68,8 @@ export interface ViewerStudy {
     series: ViewerSeries[];
 }
 
+export type ViewerLayout = 'single' | 'split';
+
 export interface ViewerProps {
     studies: ViewerStudy[];
     dataSource: DicomDataSource;
@@ -88,4 +90,11 @@ export interface ViewerProps {
     onSeriesDisplayed?: (seriesId: string) => void;
     /** Called when the Metadata tab is shown for the currently displayed series. */
     onMetadataViewed?: (seriesId: string) => void;
+    /**
+     * Show the 1 pane / 2 panes layout toggle, letting users view two series side
+     * by side. Defaults to true.
+     */
+    enableSplitView?: boolean;
+    /** Layout on first mount. Ignored when split view is disabled. Defaults to 'single'. */
+    defaultLayout?: ViewerLayout;
 }

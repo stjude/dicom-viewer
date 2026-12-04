@@ -6,7 +6,8 @@ as a prebuilt npm package for same-stack (React 18 + Mantine v7 + Cornerstone.js
 ## What's in here
 
 - `ViewerCornerstone` — a stack viewer with series sidebar, slice slider, window/level
-  (mouse drag + `1`/`2`/`3` presets), multi-frame support, and a metadata tab.
+  (mouse drag + `1`/`2`/`3` presets), multi-frame support, a metadata tab, and an optional
+  side-by-side two-pane layout.
 - `DicomMetadataTable` — a full DICOM tag dump table (uses the bundled `DicomDataDictionary`).
 - `createZipDataSource` — helper to build a data source from per-series zip blobs.
 - `ensureCornerstoneInitialized` — idempotent global Cornerstone/zip.js init.
@@ -155,6 +156,24 @@ import { ViewerCornerstone, DEFAULT_OVERLAYS } from '@stjude/dicom-viewer';
     }}
 />;
 ```
+
+### Two-pane (split) layout
+
+By default the sidebar shows a **1 pane / 2 panes** toggle. In the two-pane layout each pane
+is an independent viewport with its own slice slider, window/level, overlays and metadata
+tab. Clicking a series loads it into the active (highlighted) pane; clicking inside a pane
+makes it active, and series thumbnails can also be dragged onto either pane. Collapsing back
+to one pane keeps the active pane and releases the other pane's images.
+
+```tsx
+// Open in two panes initially:
+<ViewerCornerstone studies={studies} dataSource={dataSource} defaultLayout="split" />;
+
+// Hide the toggle and always show a single pane:
+<ViewerCornerstone studies={studies} dataSource={dataSource} enableSplitView={false} />;
+```
+
+`onSeriesDisplayed` and `onMetadataViewed` fire for whichever pane displayed the series.
 
 ## Notes / gotchas
 
