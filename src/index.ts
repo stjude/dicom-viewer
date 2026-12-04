@@ -13,6 +13,7 @@ export type {
 } from './dataSource';
 export type {
     ViewerProps,
+    ViewerLayout,
     ViewerStudy,
     ViewerSeries,
     OverlayConfig,
